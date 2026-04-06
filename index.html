@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Linguistic Cognate Explorer - Discover word relationships across languages">
+    <meta name="keywords" content="linguistics, cognates, etymology, language, etymology">
+    <meta name="author" content="LingoLink">
+    <meta name="theme-color" content="#2c3e50">
+    <title>Linguistic Cognate Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header class="site-header" role="banner">
+        <div class="header-content">
+            <h1 class="site-title">Linguistic Cognate Explorer</h1>
+            <p class="site-subtitle">Discover the hidden connections between words across languages</p>
+        </div>
+    </header>
+
+    <main id="main-content" class="main-container" role="main">
+        <section class="search-section" aria-labelledby="search-heading">
+            <h2 id="search-heading" class="section-title">Search for a Word</h2>
+            <div class="search-controls">
+                <div class="search-input-wrapper">
+                    <label for="word-search" class="visually-hidden">Enter a word to explore</label>
+                    <input 
+                        type="text" 
+                        id="word-search" 
+                        name="word-search"
+                        class="search-input" 
+                        placeholder="Enter a word (e.g., 'water', 'father')"
+                        autocomplete="off"
+                        aria-describedby="search-help"
+                        role="searchbox"
+                    >
+                    <ul id="autocomplete-dropdown" class="autocomplete-dropdown" role="listbox" aria-hidden="true"></ul>
+                    <span id="search-help" class="visually-hidden">Type to search for words in the database</span>
+                </div>
+                <button type="button" id="search-btn" class="btn btn-primary" aria-label="Search for the entered word">
+                    <span aria-hidden="true">🔍</span> Search
+                </button>
+                <button type="button" id="random-btn" class="btn btn-secondary" aria-label="Explore a random word">
+                    <span aria-hidden="true">🎲</span> Explore Random Word
+                </button>
+            </div>
+        </section>
+
+        <section class="language-filter-section" aria-labelledby="filter-heading">
+            <h2 id="filter-heading" class="section-title">Language Filters</h2>
+            <fieldset class="language-filters">
+                <legend class="visually-hidden">Select languages to include in results</legend>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="language" value="spanish" checked>
+                        <span class="checkbox-custom"></span>
+                        Spanish
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="language" value="italian" checked>
+                        <span class="checkbox-custom"></span>
+                        Italian
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="language" value="french" checked>
+                        <span class="checkbox-custom"></span>
+                        French
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="language" value="english" checked>
+                        <span class="checkbox-custom"></span>
+                        English
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="language" value="russian" checked>
+                        <span class="checkbox-custom"></span>
+                        Russian
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="language" value="latin" checked>
+                        <span class="checkbox-custom"></span>
+                        Latin
+                    </label>
+                </div>
+            </fieldset>
+        </section>
+
+        <section class="results-section" aria-labelledby="results-heading">
+            <h2 id="results-heading" class="section-title">Results</h2>
+            
+            <article class="primary-word-panel" aria-labelledby="primary-word-heading">
+                <h3 id="primary-word-heading" class="panel-title">Primary Word</h3>
+                <div class="word-details">
+                    <dl class="word-definition-list">
+                        <div class="definition-item">
+                            <dt>Word</dt>
+                            <dd id="primary-word" class="highlighted-value">-</dd>
+                        </div>
+                        <div class="definition-item">
+                            <dt>Language</dt>
+                            <dd id="primary-language">-</dd>
+                        </div>
+                        <div class="definition-item">
+                            <dt>Meaning</dt>
+                            <dd id="primary-meaning">-</dd>
+                        </div>
+                        <div class="definition-item">
+                            <dt>Root Origin</dt>
+                            <dd id="root-origin">-</dd>
+                        </div>
+                        <div class="definition-item">
+                            <dt>Root Word</dt>
+                            <dd id="root-word">-</dd>
+                        </div>
+                    </dl>
+                </div>
+            </article>
+
+            <article class="cognate-relationship-section" aria-labelledby="cognates-heading">
+                <h3 id="cognates-heading" class="panel-title">Cognate Relationships</h3>
+                <div id="cognate-cards" class="cards-container" role="list">
+                    <p class="placeholder-text">Search for a word to see its cognates</p>
+                </div>
+            </article>
+
+            <article class="false-friends-section" aria-labelledby="false-friends-heading">
+                <h3 id="false-friends-heading" class="panel-title warning-title">
+                    <span aria-hidden="true">⚠️</span> False Friends
+                </h3>
+                <div id="false-friends-cards" class="cards-container warning-cards" role="list">
+                    <p class="placeholder-text">False friends (words that look similar but have different meanings) will appear here</p>
+                </div>
+            </article>
+
+            <article class="etymology-tree-section" aria-labelledby="etymology-heading">
+                <h3 id="etymology-heading" class="panel-title">Etymology Tree Visualization</h3>
+                <div id="etymology-tree" class="tree-container" role="img" aria-label="Etymology tree showing word origins">
+                    <p class="placeholder-text">Etymology tree will be visualized here</p>
+                </div>
+            </article>
+
+            <article class="borrowing-flow-section" aria-labelledby="borrowing-heading">
+                <h3 id="borrowing-heading" class="panel-title">Borrowing Flow Visualization</h3>
+                <div id="borrowing-flow" class="flow-container" role="img" aria-label="Flow diagram showing borrowing chains between languages">
+                    <p class="placeholder-text">Borrowing flow visualization will appear here</p>
+                </div>
+            </article>
+
+            <article class="relationship-graph-section" aria-labelledby="graph-heading">
+                <h3 id="graph-heading" class="panel-title">Word Relationship Graph</h3>
+                <div class="graph-controls">
+                    <label for="graph-layout" class="visually-hidden">Select graph layout</label>
+                    <select id="graph-layout" class="graph-select">
+                        <option value="force">Force-directed</option>
+                        <option value="radial">Radial</option>
+                        <option value="hierarchical">Hierarchical</option>
+                    </select>
+                </div>
+                <canvas id="relationship-canvas" class="graph-canvas" width="800" height="500" aria-label="Interactive word relationship graph"></canvas>
+                <div id="graph-legend" class="graph-legend" role="list" aria-label="Graph legend">
+                    <span class="legend-item" role="listitem"><span class="legend-color" style="background: #3498db;"></span> Primary</span>
+                    <span class="legend-item" role="listitem"><span class="legend-color" style="background: #2ecc71;"></span> Cognate</span>
+                    <span class="legend-item" role="listitem"><span class="legend-color" style="background: #e74c3c;"></span> False Friend</span>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="footer-content">
+            <p>&copy; 2026 LingoLink - Linguistic Cognate Explorer</p>
+            <nav class="footer-nav" aria-label="Footer navigation">
+                <ul>
+                    <li><a href="#about" rel="noopener">About</a></li>
+                    <li><a href="#help" rel="noopener">Help</a></li>
+                    <li><a href="#privacy" rel="noopener">Privacy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
